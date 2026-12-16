@@ -1,0 +1,67 @@
+body {
+  width: 300px;
+  margin: 0;
+  padding: 12px 14px;
+  font: 14px system-ui, sans-serif;
+  background: #1e1f22;
+  color: #e6e6e6;
+}
+
+h1 { font-size: 16px; margin: 0 0 10px; }
+h2 { font-size: 13px; margin: 14px 0 6px; color: #9a9a9a; text-transform: uppercase; letter-spacing: .04em; }
+
+#actual {
+  background: #2b2d31;
+  border-radius: 8px;
+  padding: 10px;
+}
+.host-actual { font-weight: 600; word-break: break-all; margin-bottom: 8px; }
+.nota { color: #9a9a9a; font-size: 13px; margin: 0; }
+
+button.anadir {
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 6px;
+  background: #4f7cff;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+button.anadir:hover { background: #3d6bf0; }
+
+ul { list-style: none; margin: 0; padding: 0; }
+li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid #2f3136;
+}
+li .host { flex: 1; word-break: break-all; }
+li.es-actual .host { font-weight: 600; }
+
+button.quitar {
+  border: 0;
+  background: none;
+  color: #888;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+button.quitar:hover { color: #ff6b6b; }
+
+/* Interruptor */
+.interruptor { position: relative; width: 36px; height: 20px; flex: none; }
+.interruptor input { opacity: 0; width: 0; height: 0; }
+.interruptor span {
+  position: absolute; inset: 0;
+  background: #555; border-radius: 20px; cursor: pointer; transition: .15s;
+}
+.interruptor span::before {
+  content: ""; position: absolute; left: 3px; top: 3px;
+  width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: .15s;
+}
+.interruptor input:checked + span { background: #4f7cff; }
+.interruptor input:checked + span::before { transform: translateX(16px); }
+.error { color: #ff6b6b; font-size: 13px; margin: 8px 0 0; }
